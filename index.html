@@ -107,8 +107,8 @@
         <button onclick="switchTab('home')" id="tab-home" class="nav-tab-item active">首頁精選</button>
         <button onclick="switchTab('about')" id="tab-about" class="nav-tab-item">關於我們</button>
         <button onclick="switchTab('courses')" id="tab-courses" class="nav-tab-item">課程總覽</button>
-        <button onclick="switchTab('guidelines')" id="tab-guidelines" class="nav-tab-item">預約須知</button>
-        <button onclick="switchTab('environment')" id="tab-environment" class="nav-tab-item">環境導覽</button>
+        <button onclick="switchTab('guidelines')" id="tab-guidelines" class="nav-tab-item">預約須知&流程</button>
+        <button onclick="switchTab('environment')" id="tab-environment" class="nav-tab-item">環境介紹</button>
         <button onclick="switchTab('contact')" id="tab-contact" class="nav-tab-item">聯絡聯繫</button>
     </nav>
 
@@ -147,6 +147,13 @@
                     <div>
                         <h3 class="font-bold text-brand-text">極致私密空間</h3>
                         <p class="text-sm text-gray-400 mt-1">全館設有三間獨立靜謐包廂，提供絕對的個人隱私。在溫潤的燈光中，您可以安心卸下武裝，徹底入眠。</p>
+                    </div>
+                </div>
+				<div class="glass-card p-6 flex gap-4 items-center">
+                    <div class="text-2xl text-brand-primary"><i class="fa-solid fa-feather"></i></div>
+                    <div>
+                        <h3 class="font-bold text-brand-text">服務客群</h3>
+                        <p class="text-sm text-gray-400 mt-1">本館多數課程皆開放男性顧客體驗；若課程僅限女性，將於課程說明中特別標示。</p>
                     </div>
                 </div>
             </div>
@@ -247,6 +254,9 @@
 
         <!-- 3. 課程總覽 -->
         <div id="content-courses" class="tab-content">
+			<p class="text-center text-[12px] text-gray-400 px-4">
+                    ※ 本館多數課程皆開放男性顧客體驗；若課程僅限女性，將於課程說明中特別標示。
+            </p>
             <div class="flex justify-center gap-3 mb-8 overflow-x-auto no-scrollbar py-2">
                 <button onclick="switchCourseSubCat('body')" id="sub-body" class="category-pill active">身體課程</button>
                 <button onclick="switchCourseSubCat('tools')" id="sub-tools" class="category-pill">工具輔助</button>
@@ -326,11 +336,20 @@
                         <div class="w-1.5 h-6 bg-brand-primary rounded-full"></div>
                         <h3 class="font-bold text-lg serif tracking-widest text-brand-text">空間介紹影片</h3>
                     </div>
+                    <!-- 影片標籤：已移除自動播放 (autoplay) 與靜音 (muted) -->
                     <div class="glass-card p-2 overflow-hidden shadow-sm">
                         <div class="video-container">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                            <video 
+                                src="images/環境介紹/環境介紹影片.mp4" 
+                                controls
+                                preload="metadata"
+                                playsinline
+                            >
+                                您的瀏覽器不支援影片標籤。
+                            </video>
                         </div>
                     </div>
+                    <p class="text-sm text-gray-400 mt-3 px-2 italic">※ 點擊中央播放按鈕即可觀看環境導覽影片。</p>
                 </section>
                 <section>
                     <div class="flex items-center gap-3 mb-4">
