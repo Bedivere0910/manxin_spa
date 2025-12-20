@@ -66,6 +66,7 @@
         }
 
         .glass-card { background: white; border-radius: 24px; border: 1px solid rgba(178, 150, 125, 0.1); box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+        .soft-card { border-radius: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.03); }
         .step-circle { width: 2.5rem; height: 2.5rem; background: #B2967D; color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; margin-bottom: 1rem; }
     </style>
 </head>
@@ -124,10 +125,64 @@
 
         <!-- 2. 關於我們 -->
         <div id="content-about" class="tab-content">
-            <div class="text-center py-6 mb-8">
-                <h2 class="text-2xl serif font-bold mb-2">品牌精神</h2>
-                <div class="w-8 h-px bg-brand-primary mx-auto mb-6"></div>
-                <p class="text-sm text-gray-500 leading-loose">「沐星，為您找回身體與心靈的節奏。」我們不只是服務者，更是您平衡的守護者。</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- 品牌精神文字卡片 -->
+                <div class="soft-card p-8 md:p-12 bg-white flex flex-col justify-center">
+                    <h3 class="text-xl md:text-2xl serif font-bold text-brand-text mb-6 italic leading-relaxed">「沐星，為您找回身體與心靈的節奏。」</h3>
+                    <p class="text-gray-500 text-sm md:text-base leading-loose mb-8">
+                        我們相信，最好的療癒源自於自然的饋贈與純粹的安靜。在沐星，我們不只是服務者，更是您身心平衡的守護者。
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-brand-primary mt-1 text-sm"></i>
+                            <div>
+                                <span class="font-bold text-brand-text text-sm">嚴選國際品牌精油：</span>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">僅選用多特瑞 (dōTERRA) 及芳療家 (Florihana)，保障每一次接觸的純淨度。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-brand-primary mt-1 text-sm"></i>
+                            <div>
+                                <span class="font-bold text-brand-text text-sm">絕不強迫推銷：</span>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">你可以自在聊天，也可以全程靜靜沉浸在安靜與舒適之間，找到最適合自己的節奏。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-brand-primary mt-1 text-sm"></i>
+                            <div>
+                                <span class="font-bold text-brand-text text-sm">穩定專業的技術：</span>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">每一位技師皆經過嚴格考核，確保手技力道穩定且精準到位，讓身體在療程中逐漸輕盈。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-brand-primary mt-1 text-sm"></i>
+                            <div>
+                                <span class="font-bold text-brand-text text-sm">一對一專屬療程設計：</span>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">依照你的身體狀況與當下需求量身調整，打造真正屬於你的獨一無二療癒體驗。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-brand-primary mt-1 text-sm"></i>
+                            <div>
+                                <span class="font-bold text-brand-text text-sm">高CP值：</span>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">以親民價格提供高品質服務，讓療癒成為日常生活中溫柔照顧自己的選擇。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="fa-solid fa-check text-brand-primary mt-1 text-sm"></i>
+                            <div>
+                                <span class="font-bold text-brand-text text-sm">休息區與小甜品：</span>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">療程結束後，備有休息區與小點心，邀請你放慢腳步，讓這段安靜的旅程好好收尾。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 品牌精神圖片 -->
+                <div class="relative h-[400px] md:h-full min-h-[400px] rounded-[2.5rem] md:rounded-[3rem] overflow-hidden">
+                    <img src="images/aboutUs.png" onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80'" class="w-full h-full object-cover" alt="[品牌精神圖]">
+                    <div class="absolute inset-0 bg-brand-primary/5 flex items-center justify-center"></div>
+                </div>
             </div>
             
             <div class="glass-card p-6 mb-10">
@@ -137,7 +192,7 @@
                         <img src="images/member_Star.jpg" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71f1e3c7e0?auto=format&fit=crop&q=80'" class="w-20 h-20 rounded-full object-cover shadow-md">
                         <div>
                             <h4 class="font-bold">首席技師 星星</h4>
-                            <p class="text-brand-primary text-[10px] font-bold tracking-widest">Chief Therapist / 10Yrs</p>
+                            <p class="text-brand-primary text-[10px] font-bold tracking-widest uppercase">Chief Therapist / 10Yrs</p>
                             <p class="text-xs text-gray-400 mt-1">擅長深層肌肉放鬆</p>
                         </div>
                     </div>
@@ -145,7 +200,7 @@
                         <img src="images/member_Shell.jpg" onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80'" class="w-20 h-20 rounded-full object-cover shadow-md">
                         <div>
                             <h4 class="font-bold">技師 貝貝</h4>
-                            <p class="text-brand-primary text-[10px] font-bold tracking-widest">Therapist</p>
+                            <p class="text-brand-primary text-[10px] font-bold tracking-widest uppercase">Therapist</p>
                             <p class="text-xs text-gray-400 mt-1">手法細膩溫和</p>
                         </div>
                     </div>
@@ -190,30 +245,30 @@
         <div id="content-guidelines" class="tab-content">
             <div class="grid grid-cols-1 gap-4 mb-8">
                 <div class="glass-card p-6 border-l-4 border-line-green">
-                    <h4 class="font-bold mb-2">LINE 串接預約</h4>
+                    <h4 class="font-bold mb-2 text-sm">LINE 串接預約</h4>
                     <p class="text-xs text-gray-400 leading-loose">我們採用全自動系統，點擊下方預約按鈕即可查看即時空位。</p>
                 </div>
                 <div class="glass-card p-6 border-l-4 border-brand-accent">
-                    <h4 class="font-bold mb-2">僅收現金</h4>
+                    <h4 class="font-bold mb-2 text-sm">僅收現金</h4>
                     <p class="text-xs text-gray-400 leading-loose">目前僅提供現金交易，如有造成不便敬請見諒。</p>
                 </div>
             </div>
             
-            <h3 class="font-bold mb-6 text-center">預約流程指引</h3>
+            <h3 class="font-bold mb-6 text-center text-sm tracking-widest">預約流程指引</h3>
             <div class="space-y-12 pb-12">
                 <div class="flex flex-col items-center">
-                    <div class="step-circle">1</div>
+                    <div class="step-circle text-sm">1</div>
                     <div class="w-3/4 aspect-[9/16] bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-inner mb-4">
                         <img src="https://images.unsplash.com/photo-1512428559083-a401a052be10?auto=format&fit=crop&q=80" class="w-full h-full object-cover opacity-80">
                     </div>
-                    <p class="font-bold text-sm italic">加入官方 LINE 與主選單</p>
+                    <p class="font-bold text-xs italic">加入官方 LINE 與主選單</p>
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="step-circle">2</div>
+                    <div class="step-circle text-sm">2</div>
                     <div class="w-3/4 aspect-[9/16] bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-inner mb-4">
                         <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80" class="w-full h-full object-cover opacity-80">
                     </div>
-                    <p class="font-bold text-sm italic">選擇療程與心儀技師</p>
+                    <p class="font-bold text-xs italic">選擇療程與心儀技師</p>
                 </div>
             </div>
         </div>
