@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <!-- 加入此標籤防止瀏覽器自動偵測號碼，減少插件干擾造成的 Issue -->
+    <meta name="format-detection" content="telephone=no">
+    <title>沐星 SPA | 專業手技與身心療癒</title>
+    <!-- 使用 Noto Sans TC & Playfair Display 增加質感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-primary': '#B2967D', // 溫潤木質棕
+                        'brand-accent': '#E6BEB1',  // 柔和粉
+                        'brand-bg': '#FAF6F2',      // 奶油白底
+                        'brand-text': '#5C544E',    // 深炭灰
+                        'line-color': '#06C755',
+                        'fb-color': '#1877F2',
+                        'ig-color': '#E4405F'
+                    }
+                }
+            }
+        }
+    </script>
+    
+        <style>
+        body {
+            background-color: #FAF6F2;
+            color: #5C544E;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* 導覽列與分頁連結動畫 */
+        .nav-link, .tab-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after, .tab-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #B2967D;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after,
+        .tab-link.active::after {
+            width: 80%;
+        }
+
+        /* 頁面切換機制 */
+        .page-section {
+            display: none;
+            opacity: 0;
+        }
+        .page-section.active {
+            display: block;
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        /* 課程分類隱藏 */
+        .course-category {
+            display: none;
+            opacity: 0;
+        }
+
+        /* 【關鍵修正】強制 active 時使用 grid，解決卡片變大的問題 */
+        .course-category.active {
+            display: grid !important; 
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .soft-card {
+            border-radius: 3rem;
+            background: white;
+            box-shadow: 0 15px 35px -10px rgba(178, 150, 125, 0.1);
+            transition: all 0.4s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px -10px rgba(178, 150, 125, 0.15);
+        }
+
+        .btn-main {
+            background-color: #B2967D;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-main:hover {
+            background-color: #E6BEB1;
+            transform: scale(1.05);
+        }
+
+        .step-circle {
+            width: 40px; height: 40px;
+            background: #B2967D; color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <header class="fixed top-0 left-0 w-full bg-brand-bg/80 backdrop-blur-lg z-[100] h-24 flex items-center border-b border-brand-accent/20">
+        <div class="max-w-7xl mx-auto w-full px-8 flex justify-between items-center">
+            <div class="flex flex-col cursor-pointer" onclick="showPage('home')">
+                <span class="serif text-3xl font-bold tracking-wider text-brand-primary">沐星 SPA</span>
+                <span class="text-[10px] tracking-[0.5em] -mt-1 font-medium">專業手技與身心療癒</span>
+            </div>
+            
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium tracking-widest uppercase">
+                <button onclick="showPage('home')" class="nav-link active" id="nav-home">首頁</button>
+                <button onclick="showPage('about')" class="nav-link" id="nav-about">關於我們</button>
+                <button onclick="showPage('services')" class="nav-link" id="nav-services">舒壓課程</button>
+                <button onclick="showPage('guidelines')" class="nav-link" id="nav-guidelines">預約須知</button>
+                <button onclick="showPage('environment')" class="nav-link" id="nav-environment">療癒空間</button>
+                <button onclick="showPage('contact')" class="nav-link" id="nav-contact">預約聯繫</button>
+            </nav>
+
+            <button class="lg:hidden text-brand-primary text-2xl" onclick="toggleMenu()">
+                <i class="fa-solid fa-leaf"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 行動版選單 -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-bg z-[150] flex flex-col items-center justify-center space-y-8 hidden">
+        <button class="absolute top-8 right-8 text-3xl text-brand-primary" onclick="toggleMenu()">&times;</button>
+        <button onclick="showPage('home')" class="text-2xl serif text-brand-text">首頁</button>
+        <button onclick="showPage('about')" class="text-2xl serif text-brand-text">關於我們</button>
+        <button onclick="showPage('services')" class="text-2xl serif text-brand-text">舒壓課程</button>
+        <button onclick="showPage('guidelines')" class="text-2xl serif text-brand-text">預約須知</button>
+        <button onclick="showPage('environment')" class="text-2xl serif text-brand-text">療癒空間</button>
+        <button onclick="showPage('contact')" class="text-2xl serif text-brand-text">預約聯繫</button>
+    </div>
+
+    <main class="pt-24 min-h-screen">
+        
+        <!-- 1. 首頁 (HERO) -->
+        <section id="home" class="page-section active">
+            <div class="relative py-32 px-8 overflow-hidden">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="z-10">
+                        <h1 class="text-4xl lg:text-6xl font-bold mb-10 leading-relaxed serif text-brand-text">卸下生活的疲憊，<br>世界太吵，這裡剛好，<br>許你一段安靜的溫柔</h1>
+                        <p class="text-gray-500 text-lg mb-12 max-w-lg leading-loose">
+                            在沐星，時間不再是壓力，而是一場溫柔的流動。我們結合香氛芳療與純熟手技，讓妳(你)的身心，卸下生活的疲憊，給自己一場溫暖的慢旅行。
+                        </p>
+                        <button onclick="showPage('services')" class="btn-main">開啟療癒之旅</button>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -z-10 w-full h-full bg-brand-accent/10 rounded-[4rem] rotate-3"></div>
+                        <!-- 修改範例：src="images/你圖片的名字.jpg" -->
+                        <img src="images/firstPage.png" onerror="this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80'" class="rounded-[4rem] shadow-2xl w-full h-[600px] object-cover" alt="[縵心首頁大圖]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 三大核心優勢 -->
+            <div class="bg-white py-24 px-8">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="text-center p-8">
+                        <div class="text-brand-accent text-5xl mb-8"><i class="fa-solid fa-wind"></i></div>
+                        <h3 class="text-xl font-bold mb-6 tracking-widest text-brand-text">頂級芳療精油</h3>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            堅持使用多特瑞 dōTERRA 與芳療家 Florihana 天然植萃精油，讓每一吋肌膚感受自然的呼吸。
+                        </p>
+                    </div>
+                    <div class="text-center p-8 border-x border-brand-accent/20">
+                        <div class="text-brand-accent text-5xl mb-8"><i class="fa-solid fa-hands"></i></div>
+                        <h3 class="text-xl font-bold mb-6 tracking-widest text-brand-text">十年淬鍊技藝</h3>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            主技師具備 10 年以上專業資歷。我們不只按摩肌肉，更透過指尖對話，疏通體內堆積的情緒。
+                        </p>
+                    </div>
+                    <div class="text-center p-8">
+                        <div class="text-brand-accent text-5xl mb-8"><i class="fa-solid fa-moon"></i></div>
+                        <h3 class="text-xl font-bold mb-6 tracking-widest text-brand-text">極致私密空間</h3>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            全館設有三間獨立靜謐包廂，提供絕對的個人隱私。在溫潤的燈光中，您可以安心卸下武裝，徹底入眠。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 關於我們 -->
+        <section id="about" class="page-section py-24 px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-32">
+                    <div class="text-center mb-16">
+                        <span class="text-brand-primary tracking-[0.4em] text-xs font-bold uppercase mb-4 block">Brand Spirit</span>
+                        <h2 class="text-4xl serif font-bold text-brand-text mb-6">品牌理念與堅持</h2>
+                        <div class="w-16 h-px bg-brand-accent mx-auto"></div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div class="soft-card p-12 bg-white flex flex-col justify-center">
+                            <h3 class="text-2xl serif font-bold text-brand-text mb-6 italic">「沐星，為您找回身體與心靈的節奏。」</h3>
+                            <p class="text-gray-500 leading-loose mb-8">
+                                我們相信，最好的療癒源自於自然的饋贈與純粹的安靜。在縵心，我們不只是服務者，更是您身心平衡的守護者。
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-4">
+                                    <i class="fa-solid fa-check text-brand-primary mt-1"></i>
+                                    <div>
+                                        <span class="font-bold text-brand-text">嚴選國際品牌精油：</span>
+                                        <span class="text-gray-400 text-sm">僅選用多特瑞 (dōTERRA) 及芳療家 (Florihana)，保障每一次接觸的純淨度。</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <i class="fa-solid fa-check text-brand-primary mt-1"></i>
+                                    <div>
+                                        <span class="font-bold text-brand-text">絕不強迫推銷：</span>
+                                        <span class="text-gray-400 text-sm">你可以自在聊天，也可以全程靜靜沉浸在，安靜與舒適之間，找到最適合自己的節奏。</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <i class="fa-solid fa-check text-brand-primary mt-1"></i>
+                                    <div>
+                                        <span class="font-bold text-brand-text">穩定專業的技術：</span>
+                                        <span class="text-gray-400 text-sm">每一位技師皆經過嚴格考核，確保手技力道穩定且精準到位，讓身體在療程中逐漸輕盈，回到最自然的狀態。</span>
+                                    </div>
+                                </li>
+								<li class="flex items-start gap-4">
+                                    <i class="fa-solid fa-check text-brand-primary mt-1"></i>
+                                    <div>
+                                        <span class="font-bold text-brand-text">一對一專屬療程設計：</span>
+                                        <span class="text-gray-400 text-sm">依照你的身體狀況與當下需求量身調整，打造真正屬於你的獨一無二療癒體驗。</span>
+                                    </div>
+                                </li>
+								<li class="flex items-start gap-4">
+                                    <i class="fa-solid fa-check text-brand-primary mt-1"></i>
+                                    <div>
+                                        <span class="font-bold text-brand-text">高CP值：</span>
+                                        <span class="text-gray-400 text-sm">以 親民的價格，提供高品質的服務與專業技術，讓療癒不再遙不可及，而是日常生活中，也能溫柔照顧自己的選擇。</span>
+                                    </div>
+                                </li>
+								<li class="flex items-start gap-4">
+                                    <i class="fa-solid fa-check text-brand-primary mt-1"></i>
+                                    <div>
+                                        <span class="font-bold text-brand-text">休息區與小甜品：</span>
+                                        <span class="text-gray-400 text-sm">療程結束後，備有休息區與小點心，邀請你放慢腳步，讓這段安靜的旅程，好好收尾。</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="relative h-[500px] rounded-[3rem] overflow-hidden">
+                            <!-- 修改範例：src="images/品牌圖.jpg" -->
+                            <img src="images/aboutUs.png" onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80'" class="w-full h-full object-cover" alt="[品牌精神圖]">
+                            <div class="absolute inset-0 bg-brand-primary/10 flex items-center justify-center">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mb-24">
+                    <h2 class="text-4xl serif font-bold text-brand-text mb-6">我們的專業團隊</h2>
+                    <div class="w-16 h-px bg-brand-accent mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-5xl mx-auto">
+                    <!-- 技師 1 -->
+                    <div class="group">
+                        <div class="relative mb-8 overflow-hidden rounded-full aspect-square border-4 border-white shadow-lg">
+                            <img src="images/member_Star.jpg" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71f1e3c7e0?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師嵐照片]">
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-xl font-bold text-brand-text">首席技師 星星</h4>
+                            <p class="text-brand-primary text-xs font-bold tracking-widest mb-4 uppercase">Chief Therapist / 10Yrs</p>
+                            <p class="text-gray-400 text-sm leading-loose">
+                                具備多年實務經驗，擅長深層經絡放鬆手法，力道穩定、節奏精準，能依個別身體狀況細緻調整療程重點。透過連續而流暢的推按，有效釋放累積於身體深層的壓力，讓每一次療程，都成為身心重新歸零的過程。
+                            </p>
+                        </div>
+                    </div>
+                    <!-- 技師 2 -->
+                    <div class="group">
+                        <div class="relative mb-8 overflow-hidden rounded-full aspect-square border-4 border-white shadow-lg">
+                            <img src="images/member_Shell.jpg" onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師芯照片]">
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-xl font-bold text-brand-text">技師 貝貝</h4>
+                            <p class="text-brand-primary text-xs font-bold tracking-widest mb-4 uppercase">Therapist</p>
+                            <p class="text-gray-400 text-sm leading-loose">
+                                請大家多多指教
+                            </p>
+                        </div>
+                    </div>
+                    <!-- 技師 3 -->
+                    <div class="group">
+                        <div class="relative mb-8 overflow-hidden rounded-full aspect-square border-4 border-white shadow-lg">
+                            <img src="images/therapist-3.jpg" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師沐照片]">
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-xl font-bold text-brand-text">技師 靜靜 </h4>
+                            <p class="text-brand-primary text-xs font-bold tracking-widest mb-4 uppercase">Therapist</p>
+                            <p class="text-gray-400 text-sm leading-loose">
+                                手法溫柔細緻，節奏專注而穩定，力道掌握恰到好處，在安靜沉穩的療程氛圍中，引導身體慢慢放下日常累積的疲憊。每一次按壓，皆以感受為出發點，循序加深舒緩層次，讓放鬆不只停留在身體，也能貼近內在的平靜與安心。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 舒壓課程 (分頁版) -->
+        <section id="services" class="page-section py-24 px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                
+                <!-- 分頁切換鈕 -->
+                <div class="flex justify-center space-x-8 md:space-x-16 border-b border-brand-accent/20 pb-4 mb-16">
+                    <button onclick="switchCategory('body')" class="tab-link active font-bold tracking-widest text-brand-text" id="tab-body">身體課程</button>
+                    <button onclick="switchCategory('face')" class="tab-link font-bold tracking-widest text-brand-text" id="tab-face">工具輔助課程</button>
+                    <button onclick="switchCategory('special')" class="tab-link font-bold tracking-widest text-brand-text" id="tab-special">特殊課程</button>
+                </div>
+            </div>
+
+            <!-- 身體課程 Category -->
+            <div id="cat-body" class="course-category active grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- 仕女SPA(全身) -->
+                <div class="soft-card overflow-hidden group flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/仕女按摩.jpg" onerror="this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&q=80'" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    </div>
+                    <div class="p-10 flex-grow flex flex-col">
+                        <h3 class="serif text-2xl mb-4 text-brand-text font-bold">仕女SPA(全身，限女性)</h3>
+                        <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">全身芳療精油按摩，透過長推與揉按，深度釋放每一吋緊繃神經。</p>
+                        <div class="space-y-2 border-t border-brand-accent/10 pt-6 mb-8 text-sm">
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 950 / 60min</span></div>
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 1,400 / 90min</span></div>
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary"><span>NT$ ,800 / 120min</span></div>
+                        </div>
+                        <button onclick="showPage('contact')" class="text-brand-accent hover:text-brand-primary font-bold text-sm underline underline-offset-8 text-center">立即預約</button>
+                    </div>
+                </div>
+                <!-- 筋絡按摩(全背面) -->
+                <div class="soft-card overflow-hidden group flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/筋絡按摩(全背面).jpg" onerror="this.src='https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=80'" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    </div>
+                    <div class="p-10 flex-grow flex flex-col">
+                        <h3 class="serif text-2xl mb-4 text-brand-text font-bold">筋絡按摩(全背面)</h3>
+                        <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">針對重度肩頸僵硬與長期疲累。以深層揉捻手技，幫助身體找回輕盈感。</p>
+                        <div class="space-y-2 border-t border-brand-accent/10 pt-6 mb-8 text-sm">
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 850 / 60min</span></div>
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 1,250 / 90min</span></div>
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary"><span>NT$ 1,600 / 120min</span></div>
+                        </div>
+                        <button onclick="showPage('contact')" class="text-brand-accent hover:text-brand-primary font-bold text-sm underline underline-offset-8 text-center">立即預約</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工具輔助療法  Category -->
+            <div id="cat-face" class="course-category grid grid-cols-1 md:grid-cols-3 gap-10">
+			<!-- 筋膜刀 -->
+                <div class="soft-card overflow-hidden group flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/課程圖片1.jpg" onerror="this.src='https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80'" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    </div>
+                    <div class="p-10 flex-grow flex flex-col">
+                        <h3 class="serif text-2xl mb-4 text-brand-text font-bold">筋膜刀</h3>
+                        <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">突破手技極限，深入掃描並鬆動長期糾結的筋膜。針對重度僵硬、活動受限的部位進行精準修護，讓身體找回失違的柔軟空間與流動感。</p>
+                        <div class="space-y-2 border-t border-brand-accent/10 pt-6 mb-8 text-sm">
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 850 / 30min</span></div>
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 1,400 / 60min</span></div>
+                        </div>
+                        <button onclick="showPage('contact')" class="text-brand-accent hover:text-brand-primary font-bold text-sm underline underline-offset-8 text-center">立即預約</button>
+                    </div>
+                </div>
+			
+			<!-- 櫸木 -->
+                <div class="soft-card overflow-hidden group flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/櫸木.jpg" onerror="this.src='https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80'" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    </div>
+                    <div class="p-10 flex-grow flex flex-col">
+                        <h3 class="serif text-2xl mb-4 text-brand-text font-bold">櫸木</h3>
+                        <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">給偏好深層按壓、追求極致有感的妳(你)。選用質地堅硬且細緻的天然櫸木材質工具，結合熱敷與「刮、擀、按、滾」多種手法。木頭的彈性與溫潤能深入手指難以企及的筋膜深處，層層撥開糾結的氣結。不只是放鬆，更是一場從背部、肩頸到雙腿的經絡大循環，讓身體找回輕盈的原始活力。</p>
+                        <div class="space-y-2 border-t border-brand-accent/10 pt-6 mb-8 text-sm">
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 850 / 30min</span></div>
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 1,400 / 60min</span></div>
+                        </div>
+                        <button onclick="showPage('contact')" class="text-brand-accent hover:text-brand-primary font-bold text-sm underline underline-offset-8 text-center">立即預約</button>
+                    </div>
+                </div>
+				
+				<!-- 櫸木 -->
+                <div class="soft-card overflow-hidden group flex flex-col">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/課程圖片3.jpg" onerror="this.src='https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80'" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    </div>
+                    <div class="p-10 flex-grow flex flex-col">
+                        <h3 class="serif text-2xl mb-4 text-brand-text font-bold">體刷</h3>
+                        <p class="text-gray-400 text-sm mb-8 leading-relaxed flex-grow">給長期受水腫困擾、感覺下半身沉重的妳(你)。體刷理療擁有如刮痧般的精準排導，卻多了一份循環流動的舒適感。透過專業刷具規律刺激淋巴與穴位，加速代謝多餘水分，撫平橘皮組織，讓暗沉肌膚重拾緊實亮采。當緊繃的組織被刷開，感受到的不只是消腫，更是前所未有的身體「通透感」。</p>
+                        <div class="space-y-2 border-t border-brand-accent/10 pt-6 mb-8 text-sm">
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 850 / 30min</span></div>
+                            <div class="flex justify-between items-center text-gray-500"><span class="font-bold text-brand-primary">NT$ 1,400 / 60min</span></div>
+                        </div>
+                        <button onclick="showPage('contact')" class="text-brand-accent hover:text-brand-primary font-bold text-sm underline underline-offset-8 text-center">立即預約</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 特殊課程 Category -->
+            <div id="cat-special" class="course-category grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="soft-card overflow-hidden group flex flex-col text-center justify-center p-20 border-2 border-dashed border-brand-accent/30 min-h-[400px]">
+                    <i class="fa-solid fa-sparkles text-brand-accent text-4xl mb-6"></i>
+                    <p class="text-gray-400 italic">季節限定特殊課程<br>即將上線，敬請期待</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 預約須知 -->
+        <section id="guidelines" class="page-section py-24 px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl serif font-bold text-brand-text mb-6">預約須知</h2>
+                <div class="w-16 h-px bg-brand-accent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+                <div class="soft-card p-10 text-center">
+                    <div class="text-4xl text-line-color mb-6"><i class="fa-brands fa-line"></i></div>
+                    <h3 class="font-bold text-brand-text mb-4">官方 LINE 串接預約</h3>
+                    <p class="text-gray-400 text-sm leading-loose">我們採用自動化預約系統，透過官方 LINE 即可快速查看可預約時段，簡單、即時、準確。</p>
+                </div>
+                <div class="soft-card p-10 text-center">
+                    <div class="text-4xl text-brand-primary mb-6"><i class="fa-solid fa-headset"></i></div>
+                    <h3 class="font-bold text-brand-text mb-4">專人貼心教學</h3>
+                    <p class="text-gray-400 text-sm leading-loose">若不習慣自動化系統，請隨時於 LINE 留言聯繫小編。我們將在 24 小時內由專人主動與您聯絡並引導預約。</p>
+                </div>
+                <div class="soft-card p-10 text-center">
+                    <div class="text-4xl text-brand-accent mb-6"><i class="fa-solid fa-money-bill-1-wave"></i></div>
+                    <h3 class="font-bold text-brand-text mb-4">支付方式說明</h3>
+                    <p class="text-gray-400 text-sm leading-loose">目前僅提供「現金交易」。如有造成不便敬請見諒，建議您提前準備。</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[3rem] p-12 lg:p-20 shadow-sm border border-brand-accent/10">
+                <h3 class="text-2xl font-bold text-brand-text mb-12 text-center">預約流程指引</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                    <!-- 步驟截圖範例 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-circle">1</div>
+                        <div class="w-full aspect-[9/16] bg-brand-bg rounded-2xl mb-6 overflow-hidden shadow-inner border border-gray-100">
+                            <img src="images/step-1.jpg" onerror="this.src='https://images.unsplash.com/photo-1512428559083-a401a052be10?auto=format&fit=crop&q=80'" class="w-full h-full object-cover opacity-80" alt="[預約系統截圖1]">
+                        </div>
+                        <h4 class="font-bold mb-2">加入好友與選單</h4>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-circle">2</div>
+                        <div class="w-full aspect-[9/16] bg-brand-bg rounded-2xl mb-6 overflow-hidden shadow-inner border border-gray-100">
+                            <img src="images/step-2.jpg" onerror="this.src='https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80'" class="w-full h-full object-cover opacity-80" alt="[預約系統截圖2]">
+                        </div>
+                        <h4 class="font-bold mb-2">選擇課程與技師</h4>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-circle">3</div>
+                        <div class="w-full aspect-[9/16] bg-brand-bg rounded-2xl mb-6 overflow-hidden shadow-inner border border-gray-100">
+                            <img src="images/step-3.jpg" onerror="this.src='https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80'" class="w-full h-full object-cover opacity-80" alt="[預約系統截圖3]">
+                        </div>
+                        <h4 class="font-bold mb-2">確認時段與送出</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 療癒空間 -->
+        <section id="environment" class="page-section py-24 px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="text-4xl serif font-bold text-brand-text mb-6">店內環境與設施</h2>
+                <p class="text-gray-400 tracking-[0.2em] text-sm">隱私且安靜，給您沉浸式體驗</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+                <div class="rounded-[3rem] overflow-hidden h-96"><img src="images/環境照片1.jpg" onerror="this.src='https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80'" class="w-full h-full object-cover hover:scale-110 transition duration-700" alt="[空間照片1]"></div>
+                <div class="rounded-[3rem] overflow-hidden h-96"><img src="images/環境照片2.jpg" onerror="this.src='https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=80'" class="w-full h-full object-cover hover:scale-110 transition duration-700" alt="[空間照片2]"></div>
+                <div class="rounded-[3rem] overflow-hidden h-96"><img src="images/環境照片3.jpg" onerror="this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80'" class="w-full h-full object-cover hover:scale-110 transition duration-700" alt="[空間照片3]"></div>
+            </div>
+        </section>
+		
+		<!-- 6. 預約聯繫 -->
+        <section id="contact" class="page-section py-24 px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
+                <div class="soft-card p-12 lg:p-16 flex flex-col justify-between space-y-12">
+                    <div>
+                        <h2 class="text-4xl serif font-bold text-brand-text mb-6 tracking-widest leading-snug">與自己的<br>靜謐之約</h2>
+                        
+                        <!-- 店家資訊列表 -->
+                        <div class="space-y-6 mt-10">
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-phone text-brand-primary mt-1"></i>
+                                <div>
+                                    <p class="text-xs text-brand-primary font-bold uppercase tracking-widest mb-1">預約專線</p>
+                                    <!-- 修改前：可能只是純文字或格式不完整 -->
+									<!-- 修改後：明確使用 tel: 協定 -->
+									<a href="tel:0936221269" class="text-lg font-medium text-brand-text hover:text-brand-primary transition-colors">
+									0936-221-269
+									</a></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-location-dot text-brand-primary mt-1"></i>
+                                <div>
+                                    <p class="text-xs text-brand-primary font-bold uppercase tracking-widest mb-1">門市地址</p>
+                                    <p class="text-lg font-medium text-brand-text">臺南市新營區中華路90號</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i class="fa-solid fa-clock text-brand-primary mt-1"></i>
+                                <div>
+                                    <p class="text-xs text-brand-primary font-bold uppercase tracking-widest mb-1">營業時間</p>
+                                    <p class="text-lg font-medium text-brand-text">週一至週日 08:30 - 20:00<br><span class="text-sm text-gray-400 font-normal">採完全預約制</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 pt-8 border-t border-brand-accent/10">
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-4">快速預約與諮詢</p>
+                        <!-- LINE 連結 -->
+                        <a href="https://line.me/R/ti/p/@423bpexc?ts=05251920&oat_content=url" target="_blank" class="flex items-center gap-6 p-5 bg-line-color text-white rounded-3xl hover:shadow-xl transition-all transform hover:-translate-y-1">
+                            <div class="w-12 h-12 flex items-center justify-center bg-white/20 rounded-2xl text-2xl">
+                                <i class="fa-brands fa-line"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] opacity-80 font-bold tracking-widest uppercase">LINE 官方帳號</p>
+                                <p class="text-lg font-bold tracking-widest">ID: @manxin_spa</p>
+                            </div>
+                        </a>
+                        <!-- FB/IG 連結小排版 -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="https://www.facebook.com/star7465134" target="_blank" class="flex items-center gap-4 p-4 bg-fb-color text-white rounded-3xl hover:shadow-lg transition-all">
+                                <i class="fa-brands fa-facebook-f text-xl ml-2"></i>
+                                <span class="text-sm font-bold">Facebook</span>
+                            </a>
+                            <a href="https://www.instagram.com/star7465134?fbclid=IwY2xjawOy475leHRuA2FlbQIxMABicmlkETE4enlaZmI4bm1zN3ZMekpQc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHqOrRUssDQv9sMiG1httSkp8F30VaLuFHM6T76VlZ_ZD2KckyFtbZkU37biv_aem_02-Za4FmFOLYzwOAJ9RxuQ" target="_blank" class="flex items-center gap-4 p-4 bg-ig-color text-white rounded-3xl hover:shadow-lg transition-all">
+                                <i class="fa-brands fa-instagram text-xl ml-2"></i>
+                                <span class="text-sm font-bold">Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-[4rem] overflow-hidden shadow-2xl relative min-h-[500px]">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3664.7171458908757!2d120.30658977531737!3d23.304457579032515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e87634de2db1f%3A0x7be664cafe6d10f6!2z5Y-w5Y2X5paw54efLeayp-aYn3NwYSjnrYvntrrogJLlo5zooL7poI0v57K-5rK5U1BBKOayp-W3vCkv57Yv6Iac5YiAL-ioh-mDqOaSueerYv_ogL_nhp9f6IKr54eZLealvOacqC_pq5TliLcv576O6IO45oyJ5pGpL-WFseS6q-epuumWkyk!5e0!3m2!1szh-TW!2stw!4v1734681600000!5m2!1szh-TW!2stw" class="w-full h-full absolute inset-0 border-0" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white py-20 px-8 border-t border-brand-accent/10">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            <div class="serif text-4xl font-bold tracking-widest text-brand-primary mb-12">沐星 SPA</div>
+            <button onclick="showPage('contact')" class="btn-main">聯絡我們</button>
+        </div>
+    </footer>
+
+    <script>
+        // 切換主分頁
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+            const target = document.getElementById(pageId);
+            if (target) { target.style.display = 'block'; requestAnimationFrame(() => target.classList.add('active')); }
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) activeNav.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 切換課程類別
+        function switchCategory(catId) {
+            document.querySelectorAll('.course-category').forEach(c => { c.classList.remove('active'); c.style.display = 'none'; });
+            const target = document.getElementById('cat-' + catId);
+            if (target) { target.style.display = 'grid'; requestAnimationFrame(() => target.classList.add('active')); }
+            document.querySelectorAll('.tab-link').forEach(tab => tab.classList.remove('active'));
+            document.getElementById('tab-' + catId).classList.add('active');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => { showPage('home'); });
+    </script>
+</body>
+</html>
