@@ -73,6 +73,8 @@
             color: #9A7E64;
             border: 1px solid rgba(178, 150, 125, 0.2);
             transition: all 0.3s ease;
+			/* 關鍵修正：防止換行 */
+            white-space: nowrap;
         }
         .category-pill.active {
             background: #B2967D;
@@ -180,7 +182,7 @@
                     <div class="text-2xl text-brand-primary"><i class="fa-solid fa-feather"></i></div>
                     <div>
                         <h3 class="font-bold text-brand-text">服務客群</h3>
-                        <p class="text-sm text-gray-400 mt-1">本館多數課程皆開放男性顧客體驗；若課程僅限女性，將於課程說明中特別標示。</p>
+                        <p class="text-sm text-gray-400 mt-1">本館課程男女顧客皆有承接，若課程僅限女性，將於課程中特別標示</p>
                     </div>
                 </div>
             </div>
@@ -282,9 +284,9 @@
         <!-- 3. 課程總覽 -->
         <div id="content-courses" class="tab-content">
 			<p class="text-center text-[12px] text-gray-400 px-4">
-                    ※ 本館多數課程皆開放男性顧客體驗；若課程僅限女性，將於課程說明中特別標示。
+                    ※ 本館課程男女顧客皆有承接，若課程僅限女性，將於課程中特別標示。
             </p>
-            <div class="flex justify-center gap-3 mb-8 overflow-x-auto no-scrollbar py-2">
+            <div class="flex justify-start items-center gap-3 mb-8 overflow-x-auto no-scrollbar py-2 flex-nowrap">
                 <button onclick="switchCourseSubCat('body')" id="sub-body" class="category-pill active">放鬆 SPA 療癒課程</button>
                 <button onclick="switchCourseSubCat('tools')" id="sub-tools" class="category-pill">加購項目</button>
                 <button onclick="switchCourseSubCat('promo')" id="sub-promo" class="category-pill">活動課程</button>
@@ -295,9 +297,11 @@
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">仕女精油spa</h4>
+                        </div>
+						<div class="flex justify-between items-start mb-2">
                             <span class="bg-red-50 text-red-500 text-[14px] px-2 py-1 rounded font-bold uppercase tracking-tighter">限女性預約</span>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">透過穩定手法與頂級精油，按摩全身，釋放累積於深層肌肉的緊繃。</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">結合精選精油與細膩手技，在層層包覆的節奏中，讓身體慢慢放鬆、思緒漸漸安靜，宛如漂浮在靜謐的海洋裡。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -308,15 +312,15 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">60 分鐘</span>
+                                    <span class="text-gray-500 ">60 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 950</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">90 分鐘</span>
+                                    <span class="text-gray-500 ">90 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,400</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">120 分鐘</span>
+                                    <span class="text-gray-500 ">120 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,800</span>
                                 </div>
                             </div>
@@ -330,7 +334,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">筋絡精油放鬆</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">全背面的筋絡放鬆</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">（全背面含腰、臀、腿）適合長時間累積疲勞與緊繃感的你，以穩定而深層的放鬆節奏，著重肩頸與背部的舒緩呵護，讓身心沉靜，感受全面放鬆的時刻。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -341,15 +345,15 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">60 分鐘</span>
+                                    <span class="text-gray-500 ">60 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 850</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">90 分鐘</span>
+                                    <span class="text-gray-500 ">90 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,250</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">120 分鐘</span>
+                                    <span class="text-gray-500 ">120 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,600</span>
                                 </div>
                             </div>
@@ -363,7 +367,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">臉部撥筋課程</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">撥筋、冷膜二擇一</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">撥筋棒輔助，以細膩手法帶動臉部放鬆，舒緩緊繃感，讓臉部線條看起來更加清爽、俐落。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -374,15 +378,15 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">30 分鐘</span>
+                                    <span class="text-gray-500 ">30 分鐘(撥筋、冷膜二擇一)</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 500</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">60 分鐘</span>
+                                    <span class="text-gray-500 ">60 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 999</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">90 分鐘</span>
+                                    <span class="text-gray-500 ">90 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,299</span>
                                 </div>
                             </div>
@@ -390,13 +394,13 @@
                     </div>
                 </div>
 				
-							<!-- 課程 1-4 -->
+				<!-- 課程 1-4 -->
 				<div class="glass-card overflow-hidden">
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">筋膜刀</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">放鬆身體的筋膜</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">筋膜刀慢慢帶過，陪伴身體放下累積的緊繃，感受逐步放鬆的變化。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -407,11 +411,11 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">30 分鐘</span>
+                                    <span class="text-gray-500 ">30 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 850</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">60 分鐘</span>
+                                    <span class="text-gray-500 ">60 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,400</span>
                                 </div>
                             </div>
@@ -419,13 +423,13 @@
                     </div>
                 </div>
 				
-							<!-- 課程 1-5 -->
+				<!-- 課程 1-5 -->
 				<div class="glass-card overflow-hidden">
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">櫸木鬆筋</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">更深層的放鬆</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">為習慣定期按摩、喜愛深層放鬆的你設計，結合櫸木的穩定力道與手技節奏，讓身體感受更深層次的舒緩與釋放。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -436,15 +440,15 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">40 分鐘(局部)</span>
+                                    <span class="text-gray-500 ">40 分鐘(局部)</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 650</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">90 分鐘</span>
+                                    <span class="text-gray-500 ">90 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,400</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">120 分鐘</span>
+                                    <span class="text-gray-500 ">120 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,800</span>
                                 </div>
                             </div>
@@ -452,13 +456,13 @@
                     </div>
                 </div>
 				
-							<!-- 課程 1-6 -->
+				<!-- 課程 1-6 -->
 				<div class="glass-card overflow-hidden">
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">體刷</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">消水腫</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">適合久站久坐、容易感到沉重的你，有刮痧般的感受，卻是溫和且舒服的放鬆體驗。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -469,15 +473,15 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">40 分鐘</span>
+                                    <span class="text-gray-500 ">40 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 650</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">90 分鐘</span>
+                                    <span class="text-gray-500 ">90 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,400</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">120 分鐘</span>
+                                    <span class="text-gray-500 ">120 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,800</span>
                                 </div>
                             </div>
@@ -492,7 +496,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">全身去角質</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed"></p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">透過細膩溫和的全身去角質呵護，輕柔整理肌膚表層觸感，讓身體感受清爽與輕盈，為肌膚帶來被好好照顧的感覺。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -503,11 +507,11 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">局部</span>
+                                    <span class="text-gray-500 ">局部</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 950</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">全身</span>
+                                    <span class="text-gray-500 ">全身</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 1,400</span>
                                 </div>
                             </div>
@@ -521,7 +525,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">耳燭</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">舒緩緊繃，讓身心慢慢沉靜</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">為長期緊繃、長時間用腦、思緒繁忙、難以靜下來的你設計，透過溫和的感受與儀式般的過程，讓思緒放慢、身體放鬆，沉浸在想睡般的舒適感中。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -532,7 +536,7 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">40 分鐘</span>
+                                    <span class="text-gray-500 ">40 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 699</span>
                                 </div>
                             </div>
@@ -546,7 +550,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">臍燭</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">暖宮放鬆</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">為需要被溫柔照顧的腹部而設計，透過溫暖包覆的感受，讓身心沉靜，感受內在慢慢安定下來。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -557,7 +561,7 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">40 分鐘</span>
+                                    <span class="text-gray-500 ">40 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 699</span>
                                 </div>
                             </div>
@@ -571,7 +575,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">局部課程</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">時間少也想放鬆</p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">短短時間也能讓身心舒緩，享受片刻的精緻呵護。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -582,27 +586,27 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">刮痧 20 分鐘</span>
+                                    <span class="text-gray-500 ">刮痧 20 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 350</span>
                                 </div>
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">胸刮 20 分鐘</span>
+                                    <span class="text-gray-500 ">胸刮 20 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 350</span>
                                 </div>
 								<div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">頭部撥筋 20 分鐘</span>
+                                    <span class="text-gray-500 ">頭部撥筋 20 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 350</span>
                                 </div>
 								<div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">肩頸放鬆 30 分鐘</span>
+                                    <span class="text-gray-500 ">肩頸放鬆 30 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 450</span>
                                 </div>
 								<div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">腹腔按摩 40 分鐘</span>
+                                    <span class="text-gray-500 ">腹腔按摩 40 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 550</span>
                                 </div>
 								<div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">下半身水腫 40 分鐘</span>
+                                    <span class="text-gray-500 ">下半身水腫 40 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 550</span>
                                 </div>
                             </div>
@@ -616,7 +620,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">美胸按摩</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed"></p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">胸部放鬆保養課程透過溫和細膩的手法，放鬆上胸與周圍緊繃肌群，呵護女性曲線的柔順與舒適感。</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -627,7 +631,7 @@
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
                                 <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">50 分鐘</span>
+                                    <span class="text-gray-500 ">50 分鐘</span>
                                     <span class="font-bold text-brand-text text-base">NT$ 800</span>
                                 </div>
                             </div>
@@ -641,26 +645,35 @@
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">聖誕方案</h4>
+                        </div>
+						<div class="flex justify-between items-start mb-2">
 							<span class="bg-red-50 text-red-500 text-[14px] px-2 py-1 rounded font-bold uppercase tracking-tighter">活動截止日:12/31，優惠時段:上午8:30-下午5:00</span>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed"></p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed"></p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
-                                <span class="text-brand-primary font-bold text-base">NT$ 1,400 起</span>
+                                <span class="text-brand-primary font-bold text-base">NT$ 1,199 起</span>
                                 <i class="fa-solid fa-chevron-down text-[10px] text-brand-primary transition-transform duration-300"></i>
                             </div>
                         </button>
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">精油 SPA 90分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 1,199</span>
-                                </div>
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">精油 SPA 90分鐘 + 臉部撥筋 60 分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 2,399</span>
-                                </div>
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">精油 SPA 90分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 1,299</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 1,199</span>
+								</div>
+								
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">精油 SPA 90分鐘 + 臉部撥筋 60 分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 2,399</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 2,099</span>
+								</div>
                             </div>
                         </div>
                     </div>
@@ -671,9 +684,11 @@
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">開幕優惠</h4>
+                        </div>
+						<div class="flex justify-between items-start mb-2">
 							<span class="bg-red-50 text-red-500 text-[14px] px-2 py-1 rounded font-bold uppercase tracking-tighter">活動截止日:12/31，優惠時段:上午8:30-下午5:00</span>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed"></p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed"></p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -683,10 +698,13 @@
                         </button>
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">筋絡精油放鬆 120 分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 1,450</span>
-                                </div>
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">筋絡精油放鬆 120 分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 1,600</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 1,450</span>
+								</div>
                             </div>
                         </div>
                     </div>
@@ -698,7 +716,7 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">小資套餐</h4>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed"></p>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed"></p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -708,18 +726,29 @@
                         </button>
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">套餐1 : 耳燭 30 分鐘+臍燭 30 分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 1,200</span>
-                                </div>
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">套餐2 : 筋絡 120 分鐘 + 臉部撥筋 60 分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 2,500</span>
-                                </div>
-								<div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">套餐3 : 筋膜刀 30 分鐘 + 筋絡按摩 90 分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 2,000</span>
-                                </div>
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">套餐1 : 耳燭 30 分鐘+臍燭 30 分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 1,398</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 1,200</span>
+								</div>
+								
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">套餐2 : 筋絡 120 分鐘 + 臉部撥筋 60 分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 2,599</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 2,500</span>
+								</div>
+								
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">套餐3 : 筋膜刀 30 分鐘 + 筋絡按摩 90 分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 2,100</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 2,000</span>
+								</div>
                             </div>
                         </div>
                     </div>
@@ -730,9 +759,11 @@
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">豪華套餐</h4>
-							<span class="bg-red-50 text-red-500 text-[14px] px-2 py-1 rounded font-bold uppercase tracking-tighter">課程結束後附健康餐</span>
                         </div>
-                        <p class="text-sm text-gray-400 mb-4 italic leading-relaxed">此類型套餐施作時長較久，建議評估過後再行預約</p>
+						<div class="flex justify-between items-start mb-2">
+							<span class="bg-red-50 text-red-500 text-[14px] px-2 py-1 rounded font-bold uppercase tracking-tighter">活動截止日:12/31，優惠時段:上午8:30-下午5:00</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4  leading-relaxed">此類型套餐施作時長較久，建議評估過後再行預約</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
                             <div class="flex items-center gap-2">
@@ -742,14 +773,22 @@
                         </button>
                         <div class="price-dropdown">
                             <div class="pt-4 space-y-3 px-2">
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">套餐1 : 筋膜刀 30 分鐘 + 仕女SPA 90 分鐘 + 臉部撥筋60分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 3,100</span>
-                                </div>
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">套餐2 : 全身去角質 50 分鐘 + 筋膜刀 30 分鐘 + 仕女SPA 120 分鐘 + 臉部撥筋 60 分鐘 + 耳燭 20 分鐘 + 臍燭 20 分鐘</span>
-                                    <span class="font-bold text-brand-text text-base">NT$ 4,900</span>
-                                </div>
+							
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">套餐1 : 筋膜刀 30 分鐘 + 仕女SPA 90 分鐘 + 臉部撥筋60分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 3,249</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 3,100</span>
+								</div>
+								
+								<div class="flex justify-between items-center text-sm py-1">
+									<span class="text-gray-500">套餐2 : 全身去角質 50 分鐘 + 筋膜刀 30 分鐘 + 仕女SPA 120 分鐘 + 臉部撥筋 60 分鐘 + 耳燭 20 分鐘 + 臍燭 20 分鐘</span>
+								</div>
+								<div class="flex flex-wrap items-baseline gap-2 text-sm border-b border-dashed border-brand-accent/20 pb-2">
+									<span class="text-gray-400 line-through">原價:NT$ 5,149</span>
+									<span class="font-bold text-brand-primary text-base">優惠價:NT$ 4,900</span>
+								</div>
                             </div>
                         </div>
                     </div>
@@ -775,7 +814,7 @@
                 <div class="step-circle text-base">1</div>
                 <h5 class="font-bold text-base text-brand-text mb-4 text-center">加入官方 LINE 並點選選單</h5>
                 <div class="w-full max-w-[280px] aspect-[9/16] bg-white rounded-3xl border-4 border-brand-accent/20 flex flex-col items-center justify-center shadow-lg">
-                    <p class="text-sm text-brand-accent italic font-medium">預訂流程說明截圖</p>
+                    <p class="text-sm text-brand-accent  font-medium">預訂流程說明截圖</p>
                 </div>
             </div>
         </div>
@@ -802,7 +841,7 @@
                             </video>
                         </div>
                     </div>
-                    <p class="text-sm text-gray-400 mt-3 px-2 italic text-center">※ 點擊中央播放按鈕觀看導覽</p>
+                    <p class="text-sm text-gray-400 mt-3 px-2  text-center">※ 點擊中央播放按鈕觀看導覽</p>
                 </section>
 
 				<section>
@@ -824,7 +863,7 @@
                         </div>
                     </div>
                     
-                    <p class="text-xs text-gray-400 mt-6 px-2 text-center italic">※ 所有圖片皆為現場實景拍攝</p>
+                    <p class="text-xs text-gray-400 mt-6 px-2 text-center ">※ 所有圖片皆為現場實景拍攝</p>
                 </section>
             </div>
         </div>
@@ -846,7 +885,7 @@
                         <h4 class="font-bold text-brand-text mb-2 text-lg">沐星 SPA 本店</h4>
                         <p class="text-sm text-gray-500 leading-loose mb-6">
                             臺南市新營區中華路90號<br>
-                            <span class="text-xs opacity-75 italic">( 近新營高中 / 交通便利 )</span>
+                            <span class="text-xs opacity-75 ">( 近新營高中 / 交通便利 )</span>
                         </p>
 
                         <!-- 調整此處：增加間距並優化排版 -->
@@ -884,7 +923,7 @@
                 </div>
 
                 <!-- 溫馨提示 -->
-                <p class="text-center text-[12px] text-gray-400 italic px-4">
+                <p class="text-center text-[12px] text-gray-400  px-4">
                     ※ 為了維護服務品質，蒞臨前請務必透過 LINE 或電話進行預約，避免現場久候。
                 </p>
             </div>
