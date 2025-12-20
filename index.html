@@ -355,21 +355,58 @@
                 <span class="serif text-brand-primary text-[10px] font-bold tracking-[0.4em] uppercase">Information</span>
                 <h2 class="text-2xl serif font-bold text-brand-text mt-2 mb-3">聯繫資訊</h2>
             </div>
+
             <div class="space-y-6 pb-12">
-                <div class="glass-card p-6 border-b-4 border-brand-primary text-center">
-                    <div class="w-12 h-12 bg-brand-bg rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-map-location-dot text-xl"></i>
+                <!-- 店址卡片 -->
+                <div class="glass-card p-6 border-b-4 border-brand-primary">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 bg-brand-bg rounded-2xl flex items-center justify-center text-brand-primary mb-4 shadow-sm">
+                            <i class="fa-solid fa-map-location-dot text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-brand-text mb-2 text-lg">沐星 SPA 本店</h4>
+                        <p class="text-sm text-gray-500 leading-loose mb-6">
+                            臺南市新營區中華路90號<br>
+                            <span class="text-xs opacity-75 italic">( 近新營高中 / 交通便利 )</span>
+                        </p>
+
+                        <!-- 調整此處：增加間距並優化排版 -->
+                        <div class="mb-8 flex flex-col items-center">
+                            <h5 class="text-[10px] font-bold text-brand-primary tracking-[0.2em] uppercase mb-2">營業時間</h5>
+                            <p class="text-sm text-brand-text font-medium bg-brand-bg/40 px-4 py-1.5 rounded-full border border-brand-accent/10">
+                                08:30 – 20:00 
+                            </p>
+                        </div>
+                        
+                        <a href="https://www.google.com/maps/search/?api=1&query=臺南市新營區中華路90號" target="_blank" class="w-full bg-brand-text text-white py-4 rounded-2xl font-bold text-sm tracking-widest flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-md">
+                            <i class="fa-solid fa-location-arrow"></i>
+                            開啟 Google 地圖導航
+                        </a>
                     </div>
-                    <h4 class="font-bold text-brand-text mb-2 text-lg">沐星 SPA 本店</h4>
-                    <p class="text-sm text-gray-500 leading-loose mb-6">臺南市新營區中華路90號</p>
-                    <div class="mb-8 flex flex-col items-center">
-                        <h5 class="text-[10px] font-bold text-brand-primary tracking-[0.2em] uppercase mb-2">營業時間</h5>
-                        <p class="text-base text-brand-text font-medium bg-brand-bg/40 px-4 py-1.5 rounded-full border border-brand-accent/10">08:30 – 20:00</p>
-                    </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=臺南市新營區中華路90號" target="_blank" class="w-full bg-brand-text text-white py-4 rounded-2xl font-bold text-base tracking-widest flex items-center justify-center gap-2 active:scale-95 shadow-md">
-                        <i class="fa-solid fa-location-arrow"></i>開啟 Google 地圖導航
-                    </a>
                 </div>
+
+                <!-- 社群卡片 -->
+                <div class="glass-card p-6">
+                    <h5 class="text-center text-xs font-bold text-brand-primary tracking-[0.3em] uppercase mb-8">Follow Us On Social</h5>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="#" class="flex flex-col items-center gap-3 p-4 bg-gray-50 rounded-3xl transition-all active:bg-gray-100 group">
+                            <div class="w-14 h-14 bg-white text-fb-blue rounded-full flex items-center justify-center shadow-sm group-active:scale-90 transition-transform">
+                                <i class="fa-brands fa-facebook-f text-2xl"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-brand-text tracking-widest">臉書專頁</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center gap-3 p-4 bg-gray-50 rounded-3xl transition-all active:bg-gray-100 group">
+                            <div class="w-14 h-14 bg-white text-ig-pink rounded-full flex items-center justify-center shadow-sm group-active:scale-90 transition-transform">
+                                <i class="fa-brands fa-instagram text-2xl"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-brand-text tracking-widest">官方 IG</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 溫馨提示 -->
+                <p class="text-center text-[12px] text-gray-400 italic px-4">
+                    ※ 為了維護服務品質，蒞臨前請務必透過 LINE 或電話進行預約，避免現場久候。
+                </p>
             </div>
         </div>
 
