@@ -760,9 +760,6 @@
                         <div class="flex justify-between items-start mb-2">
                             <h4 class="font-bold text-lg text-brand-text">豪華套餐</h4>
                         </div>
-						<div class="flex justify-between items-start mb-2">
-							<span class="bg-red-50 text-red-500 text-[14px] px-2 py-1 rounded font-bold uppercase tracking-tighter">活動截止日:12/31，優惠時段:上午8:30-下午5:00</span>
-                        </div>
                         <p class="text-sm text-gray-400 mb-4  leading-relaxed">此類型套餐施作時長較久，建議評估過後再行預約</p>
                         <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
                             <span class="text-base font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
@@ -846,22 +843,48 @@
 				<section>
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-1.5 h-6 bg-brand-primary rounded-full"></div>
-                        <h3 class="font-bold text-lg serif tracking-widest text-brand-text">環境照片</h3>
+                        <h3 class="font-bold text-lg serif tracking-widest text-brand-text">周邊環境照片</h3>
+                    </div>
+					
+					<!-- 修改：由兩欄改為垂直排列單張顯示，不截斷圖片 -->
+                    <div class="flex flex-col gap-6">
+                        <div class="rounded-2xl overflow-hidden shadow-md bg-white">
+                            <img src="images/環境介紹/大門口.jpg"  class="w-full h-auto block" alt="[大門口]">
+                        </div>
+                    </div>
+					
+					<div class="flex items-center gap-3 mb-4">
+                        <div class="w-1.5 h-6 bg-brand-primary rounded-full"></div>
+                        <h3 class="font-bold text-lg serif tracking-widest text-brand-text">課程施作空間照片</h3>
+                    </div>
+                    
+                    <!-- 修改：由兩欄改為垂直排列單張顯示，不截斷圖片 -->
+                    <div class="flex flex-col gap-6">
+						<div class="rounded-2xl overflow-hidden shadow-md bg-white">
+                            <img src="images/環境介紹/雙人間1.jpg"  class="w-full h-auto block" alt="[雙人間1]">
+                        </div>
+						<div class="rounded-2xl overflow-hidden shadow-md bg-white">
+                            <img src="images/環境介紹/雙人間2.jpg"  class="w-full h-auto block" alt="[雙人間2]">
+                        </div>
+						<div class="rounded-2xl overflow-hidden shadow-md bg-white">
+                            <img src="images/環境介紹/貴賓室1.jpg"  class="w-full h-auto block" alt="[貴賓室1]">
+                        </div>
+                    </div>
+					
+					<div class="flex items-center gap-3 mb-4">
+                        <div class="w-1.5 h-6 bg-brand-primary rounded-full"></div>
+                        <h3 class="font-bold text-lg serif tracking-widest text-brand-text">公共空間照片</h3>
                     </div>
                     
                     <!-- 修改：由兩欄改為垂直排列單張顯示，不截斷圖片 -->
                     <div class="flex flex-col gap-6">
                         <div class="rounded-2xl overflow-hidden shadow-md bg-white">
-                            <img src="images/環境介紹/環境照片1.jpg"  class="w-full h-auto block" alt="[環境照片1]">
+                            <img src="images/環境介紹/客廳1.jpg"  class="w-full h-auto block" alt="[客廳1]">
                         </div>
                         <div class="rounded-2xl overflow-hidden shadow-md bg-white">
-                            <img src="images/環境介紹/環境照片2.jpg"  class="w-full h-auto block" alt="[環境照片2]">
-                        </div>
-                        <div class="rounded-2xl overflow-hidden shadow-md bg-white">
-                            <img src="images/環境介紹/環境照片3.jpg"  class="w-full h-auto block" alt="[環境照片3]">
+                            <img src="images/環境介紹/客廳2.jpg"  class="w-full h-auto block" alt="[客廳2]">
                         </div>
                     </div>
-                    
                     <p class="text-xs text-gray-400 mt-6 px-2 text-center ">※ 所有圖片皆為現場實景拍攝</p>
                 </section>
             </div>
@@ -884,7 +907,6 @@
                         <h4 class="font-bold text-brand-text mb-2 text-lg">沐星 SPA 本店</h4>
                         <p class="text-sm text-gray-500 leading-loose mb-6">
                             臺南市新營區中華路90號<br>
-                            <span class="text-xs opacity-75 ">( 近新營高中 / 交通便利 )</span>
                         </p>
 
                         <!-- 調整此處：增加間距並優化排版 -->
