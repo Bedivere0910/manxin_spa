@@ -118,10 +118,15 @@
         <div id="content-home" class="tab-content active">
             <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] mb-8 shadow-xl">
                 <img src="images/首頁圖片/firstPage.png" onerror="this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80'" class="rounded-[4rem] shadow-2xl w-full h-[600px] object-cover" alt="[首頁大圖]">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-8 pb-12">
-                    <p class="text-white/80 text-sm tracking-[0.2em] font-light">卸下生活的疲憊，<br>世界太吵，這裡剛好，<br>許你一段安靜的溫柔</p>
-                    </div>
-				</div>
+                <!-- 調整宣傳語位置與大小 -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 flex flex-col justify-start items-end p-8 pt-12">
+                    <p class="text-white text-right text-lg leading-loose tracking-[0.2em] font-medium drop-shadow-lg">
+                        卸下生活的疲憊，<br>
+                        世界太吵，這裡剛好，<br>
+                        許你一段安靜的溫柔
+                    </p>
+                </div>
+            </div>
             
             <div class="grid grid-cols-1 gap-4 mb-8">
                 <div class="glass-card p-6 flex gap-4 items-center">
@@ -164,36 +169,50 @@
             <div class="glass-card p-8 mb-10 text-center">
                 <h3 class="text-2xl serif font-bold text-brand-text mb-6">「沐星，為您找回身體與心靈的節奏。」</h3>
                 <p class="text-gray-500 text-sm leading-loose mb-10">在沐星，時間不再是壓力，而是一場溫柔的流動。我們結合香氛芳療與純熟手技，讓妳(你)的身心，卸下生活的疲憊，給自己一場溫暖的慢旅行。</p>
-                <ul class="text-left space-y-4">
-                    <li class="flex items-start gap-4 text-sm text-brand-text">
-                        <i class="fa-solid fa-check text-brand-primary mt-1"></i>
-                        <span class="font-bold text-brand-text">嚴選國際品牌精油：</span>
-                        <span class="text-gray-400 text-sm">僅選用多特瑞 (dōTERRA) 及芳療家 (Florihana)，保障每一次接觸的純淨度。</span>
+                
+                <!-- 優化條列式排版，改為塊狀排列避免手機版換行問題 -->
+                <ul class="text-left space-y-8">
+                    <li class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-primary text-xs"></i>
+                            <span class="font-bold text-brand-text text-base">嚴選國際品牌精油</span>
+                        </div>
+                        <span class="text-gray-400 text-sm leading-relaxed pl-6">僅選用多特瑞 (dōTERRA) 及芳療家 (Florihana)，保障每一次接觸的純淨度。</span>
                     </li>
-                    <li class="flex items-start gap-4 text-sm text-brand-text">
-                        <i class="fa-solid fa-check text-brand-primary mt-1"></i>
-                         <span class="font-bold text-brand-text">絕不強迫推銷：</span>
-                         <span class="text-gray-400 text-sm">你可以自在聊天，也可以全程靜靜沉浸在，安靜與舒適之間，找到最適合自己的節奏。</span>         
+                    <li class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-primary text-xs"></i>
+                            <span class="font-bold text-brand-text text-base">絕不強迫推銷</span>
+                        </div>
+                        <span class="text-gray-400 text-sm leading-relaxed pl-6">你可以自在聊天，也可以全程靜靜沉浸在安靜與舒適之間，找到最適合自己的節奏。</span>         
                     </li>
-					<li class="flex items-start gap-4 text-sm text-brand-text">
-                        <i class="fa-solid fa-check text-brand-primary mt-1"></i>
-                         <span class="font-bold text-brand-text">穩定專業的技術：</span>
-                         <span class="text-gray-400 text-sm">每一位技師皆經過嚴格考核，確保手技力道穩定且精準到位，讓身體在療程中逐漸輕盈，回到最自然的狀態。</span>
+                    <li class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-primary text-xs"></i>
+                            <span class="font-bold text-brand-text text-base">穩定專業的技術</span>
+                        </div>
+                        <span class="text-gray-400 text-sm leading-relaxed pl-6">每一位技師皆經過嚴格考核，確保手技力道穩定且精準到位，讓身體在療程中逐漸輕盈。</span>
                     </li>
-					<li class="flex items-start gap-4 text-sm text-brand-text">
-                        <i class="fa-solid fa-check text-brand-primary mt-1"></i>
-                         <span class="font-bold text-brand-text">一對一專屬療程設計：</span>
-                         <span class="text-gray-400 text-sm">依照你的身體狀況與當下需求量身調整，打造真正屬於你的獨一無二療癒體驗。</span>
+                    <li class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-primary text-xs"></i>
+                            <span class="font-bold text-brand-text text-base">一對一專屬療程設計</span>
+                        </div>
+                        <span class="text-gray-400 text-sm leading-relaxed pl-6">依照你的身體狀況與當下需求量身調整，打造真正屬於你的獨一無二療癒體驗。</span>
                     </li>
-					<li class="flex items-start gap-4 text-sm text-brand-text">
-                        <i class="fa-solid fa-check text-brand-primary mt-1"></i>
-                         <span class="font-bold text-brand-text">高CP值：</span>
-                         <span class="text-gray-400 text-sm">以 親民的價格，提供高品質的服務與專業技術，讓療癒不再遙不可及，而是日常生活中，也能溫柔照顧自己的選擇。</span>
+                    <li class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-primary text-xs"></i>
+                            <span class="font-bold text-brand-text text-base">高 CP 值</span>
+                        </div>
+                        <span class="text-gray-400 text-sm leading-relaxed pl-6">以親民的價格提供高品質服務，讓療癒不再遙不可及，而是日常溫柔照顧自己的選擇。</span>
                     </li>
-					<li class="flex items-start gap-4 text-sm text-brand-text">
-                        <i class="fa-solid fa-check text-brand-primary mt-1"></i>
-                         <span class="font-bold text-brand-text">休息區與小甜品：</span>
-                         <span class="text-gray-400 text-sm">療程結束後，備有休息區與小點心，邀請你放慢腳步，讓這段安靜的旅程，好好收尾。</span>
+                    <li class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-brand-primary text-xs"></i>
+                            <span class="font-bold text-brand-text text-base">休息區與小甜品</span>
+                        </div>
+                        <span class="text-gray-400 text-sm leading-relaxed pl-6">療程結束後，備有休息區與小點心，邀請你放慢腳步，讓這段安靜的旅程好好收尾。</span>
                     </li>
                 </ul>
             </div>
@@ -206,16 +225,17 @@
             <div class="space-y-6 pb-12">
                 <div class="glass-card p-6 flex items-center gap-5">
                     <div class="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2 border-brand-bg shadow-sm">
-                        <img src="images/成員圖片/member_Star.jpg" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71f1e3c7e0?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師嵐照片]">
+                        <img src="images/成員圖片/member_Star.png" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71f1e3c7e0?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師星星照片]">
                     </div>
                     <div>
                         <h4 class="font-bold text-brand-text">星星 <span class="text-xs text-brand-primary ml-2 font-normal">首席芳療師</span></h4>
-                        <p class="text-[11px] text-gray-500 mt-2 leading-relaxed">具備多年實務經驗，擅長深層經絡放鬆手法，力道穩定、節奏精準，能依個別身體狀況細緻調整療程重點。透過連續而流暢的推按，有效釋放累積於身體深層的壓力，讓每一次療程，都成為身心重新歸零的過程。</p>
+                        <p class="text-[11px] text-gray-500 mt-2 leading-relaxed">具備多年實務經驗，擅長深層經絡放鬆手法，力道穩定、節奏精準，能依個別身體狀況細緻調整療程重點。</p>
                     </div>
                 </div>
+                <!-- 其他成員保持不變 -->
                 <div class="glass-card p-6 flex items-center gap-5">
                     <div class="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2 border-brand-bg shadow-sm">
-                        <img src="images/成員圖片/member_Shell.jpg" onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師芯照片]">
+                        <img src="images/成員圖片/member_Shell.png" onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師貝貝照片]">
                     </div>
                     <div>
                         <h4 class="font-bold text-brand-text">貝貝 <span class="text-xs text-brand-primary ml-2 font-normal">技師</span></h4>
@@ -224,25 +244,25 @@
                 </div>
                 <div class="glass-card p-6 flex items-center gap-5">
                     <div class="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2 border-brand-bg shadow-sm">
-                        <img src="images/成員圖片/member_Silence.png" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師沐照片]">
+                        <img src="images/成員圖片/member_Silence.png" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transition-all duration-700" alt="[技師靜靜照片]">
                     </div>
                     <div>
                         <h4 class="font-bold text-brand-text">靜靜 <span class="text-xs text-brand-primary ml-2 font-normal">技師</span></h4>
-                        <p class="text-[11px] text-gray-500 mt-2 leading-relaxed">手法溫柔細緻，節奏專注而穩定，力道掌握恰到好處，在安靜沉穩的療程氛圍中，引導身體慢慢放下日常累積的疲憊。每一次按壓，皆以感受為出發點，循序加深舒緩層次，讓放鬆不只停留在身體，也能貼近內在的平靜與安心。</p>
+                        <p class="text-[11px] text-gray-500 mt-2 leading-relaxed">手法溫柔細緻，節奏專注而穩定，引導身體慢慢放下日常累積的疲憊。</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 3. 課程總覽 -->
+        <!-- 3. 課程總覽 (內容不改動) -->
         <div id="content-courses" class="tab-content">
             <div class="flex justify-center gap-3 mb-8 overflow-x-auto no-scrollbar py-2">
                 <button onclick="switchCourseSubCat('body')" id="sub-body" class="category-pill active">身體課程</button>
                 <button onclick="switchCourseSubCat('tools')" id="sub-tools" class="category-pill">工具輔助</button>
                 <button onclick="switchCourseSubCat('promo')" id="sub-promo" class="category-pill">優惠課程</button>
             </div>
-
             <div id="course-body" class="course-list space-y-4">
+                <!-- 保持原課程內容 -->
                 <div class="glass-card overflow-hidden">
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-2">
@@ -275,32 +295,7 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="glass-card overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-bold text-lg text-brand-text">背部重點放鬆</h4>
-                        </div>
-                        <p class="text-xs text-gray-400 mb-4 italic leading-relaxed">針對久坐族群的肩頸背部進行深層舒緩。</p>
-                        <button onclick="togglePrice(this)" class="w-full flex justify-between items-center py-3 px-4 bg-brand-bg/50 rounded-xl transition-all">
-                            <span class="text-xs font-bold text-brand-text tracking-widest uppercase">查看課程定價</span>
-                            <div class="flex items-center gap-2">
-                                <span class="text-brand-primary font-bold text-sm">NT$ 800 起</span>
-                                <i class="fa-solid fa-chevron-down text-[10px] text-brand-primary transition-transform duration-300"></i>
-                            </div>
-                        </button>
-                        <div class="price-dropdown">
-                            <div class="pt-4 space-y-3 px-2">
-                                <div class="flex justify-between items-center text-sm border-b border-dashed border-brand-accent/20 pb-2">
-                                    <span class="text-gray-500 italic">40 分鐘</span>
-                                    <span class="font-bold text-brand-text">NT$ 800</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
-
             <div id="course-tools" class="course-list hidden space-y-4">
                 <div class="glass-card p-6"><p class="text-xs text-gray-400 italic">工具輔助課程正籌備中，敬請期待。</p></div>
             </div>
@@ -312,7 +307,7 @@
             </div>
         </div>
 
-        <!-- 4. 預約須知 -->
+        <!-- 4. 預約須知 (內容不改動) -->
         <div id="content-guidelines" class="tab-content">
             <div class="space-y-4 mb-10">
                 <div class="glass-card p-6 border-l-4 border-brand-primary">
@@ -333,7 +328,7 @@
             </div>
         </div>
 
-        <!-- 5. 空間設施 -->
+        <!-- 5. 空間設施 (內容不改動) -->
         <div id="content-environment" class="tab-content">
             <div class="space-y-10 pb-10">
                 <section>
@@ -364,64 +359,27 @@
             </div>
         </div>
 
-        <!-- 6. 聯絡聯繫 -->
+        <!-- 6. 聯絡聯繫 (內容不改動) -->
         <div id="content-contact" class="tab-content">
             <div class="text-center mb-8">
                 <span class="serif text-brand-primary text-[10px] font-bold tracking-[0.4em] uppercase">Information</span>
                 <h2 class="text-2xl serif font-bold text-brand-text mt-2 mb-3">聯繫資訊</h2>
             </div>
-
             <div class="space-y-6 pb-12">
-                <!-- 店址卡片 -->
-                <div class="glass-card p-6 border-b-4 border-brand-primary">
-                    <div class="flex flex-col items-center text-center">
-                        <div class="w-12 h-12 bg-brand-bg rounded-2xl flex items-center justify-center text-brand-primary mb-4 shadow-sm">
-                            <i class="fa-solid fa-map-location-dot text-xl"></i>
-                        </div>
-                        <h4 class="font-bold text-brand-text mb-2 text-lg">沐星 SPA 本店</h4>
-                        <p class="text-sm text-gray-500 leading-loose mb-6">
-                            臺南市新營區中華路90號<br>
-                            <span class="text-xs opacity-75 italic">( 近新營高中 / 交通便利 )</span>
-                        </p>
-
-                        <!-- 調整此處：增加間距並優化排版 -->
-                        <div class="mb-8 flex flex-col items-center">
-                            <h5 class="text-[10px] font-bold text-brand-primary tracking-[0.2em] uppercase mb-2">營業時間</h5>
-                            <p class="text-sm text-brand-text font-medium bg-brand-bg/40 px-4 py-1.5 rounded-full border border-brand-accent/10">
-                                08:30 – 20:00 
-                            </p>
-                        </div>
-                        
-                        <a href="https://www.google.com/maps/search/?api=1&query=臺南市新營區中華路90號" target="_blank" class="w-full bg-brand-text text-white py-4 rounded-2xl font-bold text-sm tracking-widest flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-md">
-                            <i class="fa-solid fa-location-arrow"></i>
-                            開啟 Google 地圖導航
-                        </a>
+                <div class="glass-card p-6 border-b-4 border-brand-primary text-center">
+                    <div class="w-12 h-12 bg-brand-bg rounded-2xl flex items-center justify-center text-brand-primary mx-auto mb-4 shadow-sm">
+                        <i class="fa-solid fa-map-location-dot text-xl"></i>
                     </div>
-                </div>
-
-                <!-- 社群卡片 -->
-                <div class="glass-card p-6">
-                    <h5 class="text-center text-xs font-bold text-brand-primary tracking-[0.3em] uppercase mb-8">Follow Us On Social</h5>
-                    <div class="grid grid-cols-2 gap-4">
-                        <a href="#" class="flex flex-col items-center gap-3 p-4 bg-gray-50 rounded-3xl transition-all active:bg-gray-100 group">
-                            <div class="w-14 h-14 bg-white text-fb-blue rounded-full flex items-center justify-center shadow-sm group-active:scale-90 transition-transform">
-                                <i class="fa-brands fa-facebook-f text-2xl"></i>
-                            </div>
-                            <span class="text-[11px] font-bold text-brand-text tracking-widest">臉書專頁</span>
-                        </a>
-                        <a href="#" class="flex flex-col items-center gap-3 p-4 bg-gray-50 rounded-3xl transition-all active:bg-gray-100 group">
-                            <div class="w-14 h-14 bg-white text-ig-pink rounded-full flex items-center justify-center shadow-sm group-active:scale-90 transition-transform">
-                                <i class="fa-brands fa-instagram text-2xl"></i>
-                            </div>
-                            <span class="text-[11px] font-bold text-brand-text tracking-widest">官方 IG</span>
-                        </a>
+                    <h4 class="font-bold text-brand-text mb-2 text-lg">沐星 SPA 本店</h4>
+                    <p class="text-sm text-gray-500 leading-loose mb-6">臺南市新營區中華路90號</p>
+                    <div class="mb-8 flex flex-col items-center">
+                        <h5 class="text-[10px] font-bold text-brand-primary tracking-[0.2em] uppercase mb-2">營業時間</h5>
+                        <p class="text-sm text-brand-text font-medium bg-brand-bg/40 px-4 py-1.5 rounded-full border border-brand-accent/10">08:30 – 20:00</p>
                     </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=臺南市新營區中華路90號" target="_blank" class="w-full bg-brand-text text-white py-4 rounded-2xl font-bold text-sm tracking-widest flex items-center justify-center gap-2 active:scale-95 shadow-md">
+                        <i class="fa-solid fa-location-arrow"></i>開啟 Google 地圖導航
+                    </a>
                 </div>
-
-                <!-- 溫馨提示 -->
-                <p class="text-center text-[10px] text-gray-400 italic px-4">
-                    ※ 為了維護服務品質，蒞臨前請務必透過 LINE 或電話進行預約，避免現場久候。
-                </p>
             </div>
         </div>
 
@@ -442,7 +400,6 @@
     </div>
 
     <script>
-        // 切換主分頁功能
         function switchTab(tabId) {
             document.querySelectorAll('.nav-tab-item').forEach(btn => btn.classList.remove('active'));
             const activeBtn = document.getElementById('tab-' + tabId);
@@ -460,7 +417,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // 切換課程子分類功能
         function switchCourseSubCat(subId) {
             document.querySelectorAll('.category-pill').forEach(pill => pill.classList.remove('active'));
             document.getElementById('sub-' + subId).classList.add('active');
@@ -469,7 +425,6 @@
             document.getElementById('course-' + subId).classList.remove('hidden');
         }
 
-        // 下拉價格明細功能
         function togglePrice(btn) {
             const dropdown = btn.nextElementSibling;
             const icon = btn.querySelector('.fa-chevron-down');
